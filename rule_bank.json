@@ -1,213 +1,452 @@
 {
-  "version": 1,
-  "lastUpdated": "2026-08-08",
+  "version": 2,
+  "lastUpdated": "2026-12-08",
   "banks": [
     {
-      "id": "momo",
-      "name": "MoMo",
-      "packageName": "com.mservice.momotransfer",
+      "id": "vietinbank",
+      "name": "VietinBank",
+      "category": "bank",
+      "packageName": "com.vietinbank.ipay",
+      "packageNames": ["com.vietinbank.ipay"],
       "enabled": true,
       "titleFilter": null,
       "rules": [
         {
-          "name": "Chuyển tiền / Thanh toán",
-          "type": "expense",
+          "name": "Biến động số dư iPay (mẫu TK/GD/SDC/ND)",
+          "type": "auto",
           "titleMatch": null,
-          "bodyMatch": "(chuyển|chuyen|thanh toán|thanh toan|chi|trừ|tru|payment|đã thanh toán|da thanh toan|đã chuyển|da chuyen)",
-          "bodyExclude": "(khuyến mãi|thất bại|không thành công|thưởng|voucher|ưu đãi|giảm giá)",
-          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
-          "descriptionPattern": null
+          "bodyMatch": "(?:GD|PS|Giao\\s*d[iị]ch|Ph[aá]t\\s*sinh)[:\\s]*[-+]",
+          "bodyExclude": "(thất bại|không thành công|từ chối|hủy giao dịch)",
+          "amountPattern": "(?:GD|PS|Giao\\s*d[iị]ch|Ph[aá]t\\s*sinh)[:\\s]*([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "balancePattern": "(?:SDC|SD|S[oố]\\s*d[uư](?:\\s*cu[oố]i|\\s*hi[eệ]n\\s*t[aạ]i|\\s*kh[aả]\\s*d[uụ]ng)?)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         },
         {
-          "name": "Nhận tiền",
-          "type": "income",
+          "name": "Biến động số dư VietinBank (chung)",
+          "type": "auto",
           "titleMatch": null,
-          "bodyMatch": "(nhận|nhan|cộng|cong|được|duoc|receive|hoàn tiền|hoan tien|refund)",
-          "bodyExclude": "(khuyến mãi|thất bại|không thành công|thưởng|voucher|ưu đãi|giảm giá)",
-          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
-          "descriptionPattern": null
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|từ chối|hủy giao dịch)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
+          "balancePattern": "(?:SDC|SD|S[oố]\\s*d[uư](?:\\s*cu[oố]i|\\s*hi[eệ]n\\s*t[aạ]i|\\s*kh[aả]\\s*d[uụ]ng)?)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "vcb",
       "name": "Vietcombank",
+      "category": "bank",
       "packageName": "com.VCB",
+      "packageNames": ["com.VCB"],
       "enabled": true,
       "titleFilter": null,
       "rules": [
         {
-          "name": "Thông báo giao dịch VCB",
+          "name": "Biến động số dư VCB",
           "type": "auto",
-          "titleMatch": "(Thông báo VCB|Thong bao VCB|VCB Digibank|VCB)",
-          "bodyMatch": "(Số dư TK VCB|So du TK VCB)",
-          "bodyExclude": null,
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|từ chối|hủy giao dịch)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:Ref|ND|N\\.D|Noi dung|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư](?:\\s*cu[oố]i|\\s*hi[eệ]n\\s*t[aạ]i|\\s*kh[aả]\\s*d[uụ]ng)?|SD)[:\\s]+([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)",
+          "accountPattern": "(?:TK\\s*VCB|TK|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:Ref|ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "momo",
+      "name": "MoMo",
+      "category": "ewallet",
+      "packageName": "com.mservice.momotransfer",
+      "packageNames": ["com.mservice.momotransfer"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động có dấu +/-",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá|nhận ngay|trúng thưởng|quà tặng)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:L[oờ]i\\s*nh[aắ]n|N[oộ]i\\s*dung|ND)[:\\s]+(.+?)(?:\\n|$)"
+        },
+        {
+          "name": "Chuyển tiền / Thanh toán MoMo",
+          "type": "expense",
+          "titleMatch": null,
+          "bodyMatch": "(đã chuyển|da chuyen|đã thanh toán|da thanh toan|thanh toán thành công|thanh toan thanh cong|rút tiền thành công|trừ tiền|gửi tiền thành công|chuyển tiền thành công)",
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|thưởng|voucher|ưu đãi|giảm giá|nhận ngay|mời bạn)",
+          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:L[oờ]i\\s*nh[aắ]n|N[oộ]i\\s*dung|ND)[:\\s]+(.+?)(?:\\n|$)"
+        },
+        {
+          "name": "Nhận tiền / Nạp tiền MoMo",
+          "type": "income",
+          "titleMatch": null,
+          "bodyMatch": "(đã nhận|da nhan|nhận được|nhan duoc|nhận tiền|nhan tien|nạp tiền thành công|nap tien thanh cong|hoàn tiền|hoan tien|refund|cộng tiền)",
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá|nhận ngay|mời bạn)",
+          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:L[oờ]i\\s*nh[aắ]n|N[oộ]i\\s*dung|ND)[:\\s]+(.+?)(?:\\n|$)"
+        }
+      ]
+    },
+    {
+      "id": "zalopay",
+      "name": "ZaloPay",
+      "category": "ewallet",
+      "packageName": "vn.com.vng.zalopay",
+      "packageNames": ["vn.com.vng.zalopay"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động có dấu +/-",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:L[oờ]i\\s*nh[aắ]n|N[oộ]i\\s*dung|ND)[:\\s]+(.+?)(?:\\n|$)"
+        },
+        {
+          "name": "Thanh toán / Chuyển tiền ZaloPay",
+          "type": "expense",
+          "titleMatch": null,
+          "bodyMatch": "(đã thanh toán|thanh toán thành công|đã chuyển|chuyển tiền thành công|trừ tiền)",
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá)",
+          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": null
+        },
+        {
+          "name": "Nhận tiền ZaloPay",
+          "type": "income",
+          "titleMatch": null,
+          "bodyMatch": "(đã nhận|nhận tiền|nạp tiền thành công|hoàn tiền)",
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá)",
+          "amountPattern": "([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": null
         }
       ]
     },
     {
       "id": "mbbank",
       "name": "MB Bank",
+      "category": "bank",
       "packageName": "com.mbmobile",
+      "packageNames": ["com.mbmobile"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư MB",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:SD|SDC|S[oố]\\s*d[uư])[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?|CT)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "techcombank",
       "name": "Techcombank",
+      "category": "bank",
       "packageName": "vn.com.techcombank.bb.app",
+      "packageNames": ["vn.com.techcombank.bb.app"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư Techcombank",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|Balance)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "bidv",
       "name": "BIDV",
+      "category": "bank",
       "packageName": "com.vnpay.bidv",
+      "packageNames": ["com.vnpay.bidv"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư BIDV",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch|Lý do|Ly do)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?|L[yý]\\s*do)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "tpbank",
       "name": "TPBank",
+      "category": "bank",
       "packageName": "com.tpb.mb.gprsandroid",
+      "packageNames": ["com.tpb.mb.gprsandroid"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư TPBank",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
-        }
-      ]
-    },
-    {
-      "id": "vietinbank",
-      "name": "VietinBank",
-      "packageName": "com.vietinbank.ipay",
-      "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK|iPay|IPay|ipay)",
-      "rules": [
-        {
-          "name": "Biến động số dư",
-          "type": "auto",
-          "titleMatch": null,
-          "bodyMatch": null,
-          "bodyExclude": null,
-          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|N\\.D|Noi dung|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "acb",
       "name": "ACB",
+      "category": "bank",
       "packageName": "mobile.acb.com.vn",
+      "packageNames": ["mobile.acb.com.vn"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư ACB",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "sacombank",
       "name": "Sacombank",
+      "category": "bank",
       "packageName": "src.com.sacombank",
+      "packageNames": ["src.com.sacombank", "com.sacombank.ewallet"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư Sacombank",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
         }
       ]
     },
     {
       "id": "agribank",
       "name": "Agribank",
+      "category": "bank",
       "packageName": "com.vnpay.Agribank3g",
+      "packageNames": ["com.vnpay.Agribank3g", "com.agribank.plus"],
       "enabled": true,
-      "titleFilter": "(biến động|bien dong|thay đổi số dư|thay doi so du|số dư|so du|giao dịch|giao dich|GD|TK)",
+      "titleFilter": null,
       "rules": [
         {
-          "name": "Biến động số dư",
+          "name": "Biến động số dư Agribank",
           "type": "auto",
           "titleMatch": null,
           "bodyMatch": null,
-          "bodyExclude": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
           "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
-          "descriptionPattern": "(?:ND|Noi dung|N\\.D|Nội dung|Noi dung GD|Nội dung GD|Noi dung giao dich|Nội dung giao dịch)[:\\s]+(.+?)(?:\\.|;|\\n|$)"
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "vpbank",
+      "name": "VPBank",
+      "category": "bank",
+      "packageName": "com.vnpay.vpbankonline",
+      "packageNames": ["com.vnpay.vpbankonline"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động số dư VPBank",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "vib",
+      "name": "VIB",
+      "category": "bank",
+      "packageName": "com.vn.vib.mobileapp",
+      "packageNames": ["com.vn.vib.mobileapp"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động số dư VIB",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "ocb",
+      "name": "OCB",
+      "category": "bank",
+      "packageName": "com.ocb.omniextra",
+      "packageNames": ["com.ocb.omniextra", "com.ocb.omni"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động số dư OCB",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "cake",
+      "name": "Cake by VPBank",
+      "category": "bank",
+      "packageName": "xyz.be.cake",
+      "packageNames": ["xyz.be.cake"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động số dư Cake",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(thất bại|không thành công|khuyến mãi|voucher|ưu đãi)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(VND|VNĐ|vnd|vnđ|đ|₫)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD|SDC)[:\\s]*([\\d.,]+)\\s*(?:VND|VNĐ|vnd|vnđ|đ|₫)?",
+          "accountPattern": "(?:TK|T[aà]i\\s*kho[aả]n|STK)[:\\s]*([0-9X*]{4,20})",
+          "descriptionPattern": "(?:^|[\\s.;,|])(?:ND|N\\.D|N[oộ]i\\s*dung(?:\\s*GD|\\s*giao\\s*d[iị]ch)?)[:\\s]+([\\s\\S]+)$"
+        }
+      ]
+    },
+    {
+      "id": "shopeepay",
+      "name": "ShopeePay",
+      "category": "ewallet",
+      "packageName": "com.airpay.vietnam",
+      "packageNames": ["com.airpay.vietnam"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động ShopeePay",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": null
+        }
+      ]
+    },
+    {
+      "id": "viettelmoney",
+      "name": "Viettel Money",
+      "category": "ewallet",
+      "packageName": "com.bplus.vtpay",
+      "packageNames": ["com.bplus.vtpay"],
+      "enabled": true,
+      "titleFilter": null,
+      "rules": [
+        {
+          "name": "Biến động Viettel Money",
+          "type": "auto",
+          "titleMatch": null,
+          "bodyMatch": null,
+          "bodyExclude": "(khuyến mãi|thất bại|không thành công|voucher|ưu đãi|giảm giá)",
+          "amountPattern": "([-+])\\s*([\\d.,]+)\\s*(đ|₫|vnd|vnđ|VND|VNĐ)",
+          "balancePattern": "(?:S[oố]\\s*d[uư]|SD)[:\\s]*([\\d.,]+)\\s*(?:đ|₫|vnd|vnđ|VND|VNĐ)?",
+          "accountPattern": null,
+          "descriptionPattern": null
         }
       ]
     }
   ],
   "globalIgnorePatterns": [
-    "OTP",
+    "otp",
     "mã xác thực",
     "ma xac thuc",
-    "mã giao dịch",
-    "xác nhận",
+    "smart otp",
+    "soft otp",
     "đăng nhập",
     "dang nhap",
     "mật khẩu",
     "mat khau",
-    "cập nhật",
-    "cap nhat",
-    "nâng cấp",
     "khuyến mãi đặc biệt",
     "tải app",
     "download",
-    "quảng cáo"
+    "quảng cáo",
+    "bảo trì hệ thống",
+    "nâng cấp phiên bản"
   ]
 }
